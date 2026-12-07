@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Student E-Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> MY PORTFOLIO</a>
+    <div class="nav-actions">
+      <button class="ghost-btn" id="editToggle">Edit details</button>
+      <button class="primary-btn" id="printBtn">Export / Print</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LEARNING JOURNEY · SCHOOL YEAR <span id="schoolYear">2026–2027</span></p>
+        <h1>My student<br><span>e-portfolio.</span></h1>
+        <p class="intro">A collection of my progress, achievements, activities, and learning experiences.</p>
+        <div class="hero-meta">
+          <span><i></i> STUDENT PROFILE</span>
+          <span>✦ PERSONAL GROWTH & ACHIEVEMENT</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-card"><span>✦</span><strong>LEARN.</strong><strong>CREATE.</strong><strong>GROW.</strong><small>EVERY STEP COUNTS</small></div>
+        <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+      </div>
+    </section>
+
+    <section class="profile-grid">
+      <article class="panel profile-panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / ABOUT ME</p><h2>Student profile</h2></div><span class="pill">PROFILE</span></div>
+        <div class="profile-content">
+          <div class="avatar" id="avatar">ST</div>
+          <div class="profile-fields">
+            <div class="field wide"><label>STUDENT NAME</label><p data-field="studentName">Your Full Name</p></div>
+            <div class="field"><label>GRADE & SECTION</label><p data-field="gradeSection">Grade 9 – Section</p></div>
+            <div class="field"><label>SCHOOL YEAR</label><p data-field="schoolYear">2026–2027</p></div>
+            <div class="field wide"><label>SCHOOL</label><p data-field="school">Your School Name</p></div>
+            <div class="field"><label>CLASS ADVISER</label><p data-field="adviser">Adviser’s Name</p></div>
+          </div>
+        </div>
+        <p class="profile-note">“Every activity is an opportunity to learn something new.”</p>
+      </article>
+
+      <article class="panel scores-panel">
+        <div class="section-heading"><div><p class="eyebrow">02 / ACADEMIC RECORD</p><h2>My scores</h2></div><span class="score-icon">↗</span></div>
+        <p class="muted">Record your grades, assessment results, and other academic milestones.</p>
+        <div class="score-table-wrap">
+          <table><thead><tr><th>SUBJECT / ACTIVITY</th><th>SCORE</th><th>REMARKS</th><th></th></tr></thead>
+          <tbody id="scoreRows"></tbody></table>
+        </div>
+        <button class="add-row" id="addScore">＋ Add score</button>
+      </article>
+    </section>
+
+    <section class="activities-section">
+      <div class="section-heading activity-heading">
+        <div><p class="eyebrow">03 / BEYOND THE CLASSROOM</p><h2>Activity gallery</h2><p class="muted">Upload photos that capture your projects, performances, school events, and memorable moments.</p></div>
+        <label class="upload-btn" for="photoInput">＋ Upload photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden />
+      </div>
+      <div class="upload-hint">IMAGE FILES · JPG, PNG, WEBP · Select multiple photos at once</div>
+      <div id="gallery" class="gallery">
+        <div class="empty-state" id="emptyState"><div class="empty-icon">＋</div><h3>Your gallery starts here</h3><p>Upload your first activity photo to begin building your portfolio.</p></div>
+      </div>
+    </section>
+
+    <section class="reflection panel">
+      <div><p class="eyebrow">04 / LOOKING BACK</p><h2>My learning reflection</h2></div>
+      <textarea id="reflection" placeholder="Write about what you learned, challenges you overcame, and goals you want to achieve..."></textarea>
+      <p class="save-status" id="saveStatus">Your changes are saved in this browser.</p>
+    </section>
+
+    <footer><span>STUDENT E-PORTFOLIO</span><span>MADE TO DOCUMENT PROGRESS, NOT PERFECTION. ✦</span></footer>
+  </main>
+
+  <dialog id="editDialog">
+    <form method="dialog" id="profileForm">
+      <div class="dialog-head"><div><p class="eyebrow">PERSONALIZE YOUR PAGE</p><h2>Edit student details</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <label>Student name<input name="studentName" placeholder="e.g. Alex Santos" required /></label>
+      <div class="two-col"><label>Grade & section<input name="gradeSection" placeholder="e.g. Grade 9 – Einstein" /></label><label>School year<input name="schoolYear" placeholder="e.g. 2026–2027" /></label></div>
+      <label>School<input name="school" placeholder="School name" /></label>
+      <label>Class adviser<input name="adviser" placeholder="Adviser’s name" /></label>
+      <button class="primary-btn full" value="save">Save profile</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
